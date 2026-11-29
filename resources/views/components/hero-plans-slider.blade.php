@@ -363,14 +363,15 @@
     position: relative !important;
     width: 100% !important;
     box-sizing: border-box !important;
-    background: 
-        radial-gradient(100% 120% at 90% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
-        radial-gradient(90% 110% at 10% 85%, rgba(59, 130, 246, 0.20) 0%, transparent 55%),
-        linear-gradient(135deg, #0b1528 0%, #0e243e 42%, #082d38 80%, #064038 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background:
+        radial-gradient(95% 130% at 88% 15%, rgba(229, 180, 91, 0.22) 0%, transparent 55%),
+        radial-gradient(85% 120% at 12% 85%, rgba(56, 189, 248, 0.24) 0%, transparent 55%),
+        radial-gradient(60% 90% at 52% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 60%),
+        linear-gradient(125deg, #0f172a 0%, #163a5f 44%, #134e4a 82%, #065f46 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
     border-radius: 22px !important;
     padding: 1.45rem 1.35rem 1.3rem !important;
-    box-shadow: none !important;
+    box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.45) !important;
     overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
@@ -382,13 +383,14 @@
 .ur-dark-pass-card:hover,
 .ur-hps-pass-card.ur-dark-pass-card:hover,
 .ur-hps-mobile-card.ur-dark-pass-card:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: none !important;
-    border-color: rgba(52, 211, 153, 0.45) !important;
-    background: 
-        radial-gradient(110% 130% at 88% 12%, rgba(16, 185, 129, 0.32) 0%, transparent 65%),
-        radial-gradient(100% 120% at 10% 88%, rgba(59, 130, 246, 0.28) 0%, transparent 60%),
-        linear-gradient(135deg, #0e1b33 0%, #122f52 42%, #0a3a46 80%, #085248 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 22px 46px -12px rgba(22, 58, 95, 0.55) !important;
+    border-color: rgba(229, 180, 91, 0.5) !important;
+    background:
+        radial-gradient(105% 140% at 88% 12%, rgba(229, 180, 91, 0.30) 0%, transparent 60%),
+        radial-gradient(95% 130% at 12% 88%, rgba(56, 189, 248, 0.32) 0%, transparent 60%),
+        radial-gradient(65% 95% at 52% 0%, rgba(99, 102, 241, 0.28) 0%, transparent 65%),
+        linear-gradient(125deg, #111c36 0%, #1a4570 44%, #155e59 82%, #047857 100%) !important;
 }
 
 .ur-hps-pass-card.ur-dark-pass-card::before,
