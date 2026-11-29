@@ -1756,6 +1756,74 @@
     {{-- Premium Page Loader --}}
     @include('components.page-loader')
 
+    <style>
+        .main-header .ur-header-nav-link {
+            white-space: nowrap !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            font-family: 'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.01em !important;
+            color: #1e293b !important;
+            padding: 7px 13px !important;
+            border-radius: 9999px !important;
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            cursor: pointer !important;
+            text-decoration: none !important;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .main-header .ur-header-nav-link:hover,
+        .main-header .group:hover > .ur-header-nav-link {
+            color: #1d4ed8 !important;
+            background: rgba(37, 99, 235, 0.07) !important;
+            border-color: rgba(37, 99, 235, 0.14) !important;
+        }
+        .main-header .ur-header-nav-link--active {
+            color: #1d4ed8 !important;
+            font-weight: 700 !important;
+            background: rgba(37, 99, 235, 0.09) !important;
+            border-color: rgba(37, 99, 235, 0.20) !important;
+        }
+        .main-header .ur-header-nav-link .ur-nav-caret {
+            font-size: 11px !important;
+            color: #64748b !important;
+            transition: transform 0.22s ease, color 0.22s ease !important;
+        }
+        .main-header .group:hover > .ur-header-nav-link .ur-nav-caret {
+            transform: rotate(180deg) !important;
+            color: #1d4ed8 !important;
+        }
+        .main-header .ur-header-login-pill {
+            margin-right: 4px !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            align-items: center !important;
+            gap: 6px !important;
+            font-family: 'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.01em !important;
+            color: #1e293b !important;
+            padding: 7px 14px !important;
+            border-radius: 9999px !important;
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            text-decoration: none !important;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .main-header .ur-header-login-pill:hover {
+            color: #1d4ed8 !important;
+            background: #eff6ff !important;
+            border-color: #93c5fd !important;
+        }
+        .main-header .ur-header-login-pill:hover i {
+            color: #1d4ed8 !important;
+        }
+    </style>
+
     <header class="main-header" style="z-index: 9999; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; padding: 0 28px; height: 64px; min-height: 64px; background: #ffffff !important; border-bottom: 1px solid #e2e8f0 !important; position: relative !important;">
         <div class="logo-wrapper" style="flex-shrink: 0;">
             <a href="{{ route('home') }}" class="logo" style="display: flex !important; align-items: center !important; gap: 10px !important; flex-direction: row !important; white-space: nowrap !important; text-decoration: none !important;" title="UnlockRentals">
@@ -1768,19 +1836,19 @@
                 </div>
             </a>
         </div>
-        <nav class="main-nav hidden lg:flex" style="gap: 12px !important; align-items: center !important; margin-left: auto !important;">
-            <a href="{{ url('/') }}" class="nav-link" title="Home" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; font-size: 14px !important; font-weight: 700 !important; color: #1d4ed8 !important; padding: 6px 10px !important; border-bottom: 2px solid #1d4ed8 !important; border-radius: 0 !important;">
+        <nav class="main-nav hidden lg:flex" style="gap: 6px !important; align-items: center !important; margin-left: auto !important;">
+            <a href="{{ url('/') }}" class="nav-link ur-header-nav-link ur-header-nav-link--active" title="Home">
                 Home
             </a>
-            <a href="{{ route('properties.index') }}" class="nav-link" title="Properties" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important;">
+            <a href="{{ route('properties.index') }}" class="nav-link ur-header-nav-link" title="Properties">
                 Properties
             </a>
             
             {{-- Rent Dropdown --}}
             <div class="relative group" style="position: relative; display: inline-block;">
-                <button type="button" class="nav-link" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important; background: transparent; border: none; cursor: pointer;">
+                <button type="button" class="nav-link ur-header-nav-link">
                     <span>Rent</span>
-                    <i class="ph-bold ph-caret-down" style="font-size: 11px !important; color: #64748b;"></i>
+                    <i class="ph-bold ph-caret-down ur-nav-caret"></i>
                 </button>
                 <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white border border-slate-100 rounded-xl shadow-xl py-2 min-w-[200px] z-50">
                     <a href="{{ url('/properties?purpose=rent&type=apartment') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Flats &amp; Apartments</a>
@@ -1792,9 +1860,9 @@
 
             {{-- Buy Dropdown --}}
             <div class="relative group" style="position: relative; display: inline-block;">
-                <button type="button" class="nav-link" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important; background: transparent; border: none; cursor: pointer;">
+                <button type="button" class="nav-link ur-header-nav-link">
                     <span>Buy</span>
-                    <i class="ph-bold ph-caret-down" style="font-size: 11px !important; color: #64748b;"></i>
+                    <i class="ph-bold ph-caret-down ur-nav-caret"></i>
                 </button>
                 <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white border border-slate-100 rounded-xl shadow-xl py-2 min-w-[200px] z-50">
                     <a href="{{ url('/properties?purpose=buy&type=apartment') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Ready to Move Flats</a>
@@ -1806,9 +1874,9 @@
 
             {{-- Sell Dropdown --}}
             <div class="relative group" style="position: relative; display: inline-block;">
-                <button type="button" class="nav-link" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important; background: transparent; border: none; cursor: pointer;">
+                <button type="button" class="nav-link ur-header-nav-link">
                     <span>Sell</span>
-                    <i class="ph-bold ph-caret-down" style="font-size: 11px !important; color: #64748b;"></i>
+                    <i class="ph-bold ph-caret-down ur-nav-caret"></i>
                 </button>
                 <div class="absolute top-full left-0 mt-1 hidden group-hover:block bg-white border border-slate-100 rounded-xl shadow-xl py-2 min-w-[200px] z-50">
                     <a href="{{ route('properties.create') }}" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Post Property Free</a>
@@ -1817,7 +1885,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('properties.create') }}" class="nav-link" title="List Your Property" style="white-space: nowrap !important; display: inline-flex !important; align-items: center !important; font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important;">
+            <a href="{{ route('properties.create') }}" class="nav-link ur-header-nav-link" title="List Your Property">
                 List Your Property
             </a>
         </nav>
@@ -1825,6 +1893,7 @@
             @if (Route::has('login'))
                 @auth
                     {{-- Desktop Only: Post Ad CTA --}}
+                    <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
                     <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
@@ -2045,10 +2114,11 @@
                     </a>
 
                     {{-- Desktop Login / Sign Up --}}
-                    <a href="{{ route('login') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="nav-link hidden lg:inline-flex" id="welcome-desktop-login" style="margin-right: 6px; cursor: pointer; white-space: nowrap !important; align-items: center !important; gap: 6px !important; font-size: 13.5px !important; font-weight: 600 !important; color: #334155 !important; padding: 6px 10px !important;" title="Login / Sign Up">
+                    <a href="{{ route('login') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="nav-link ur-header-login-pill hidden lg:inline-flex" id="welcome-desktop-login" title="Login / Sign Up">
                         <i class="ph ph-user text-base" style="font-size: 17px !important; color: #475569 !important;"></i>
                         <span>Login / Sign Up</span>
                     </a>
+                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-orange-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
                     <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
