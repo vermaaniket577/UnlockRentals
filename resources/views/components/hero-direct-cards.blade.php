@@ -282,10 +282,9 @@
     position: relative;
     width: 100%;
     box-sizing: border-box;
-    background: 
-        radial-gradient(100% 120% at 90% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
-        radial-gradient(90% 110% at 10% 85%, rgba(59, 130, 246, 0.20) 0%, transparent 55%),
-        linear-gradient(135deg, #0b1528 0%, #0e243e 42%, #082d38 80%, #064038 100%);
+    background:
+        radial-gradient(280px 280px at 96% 110%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
+        linear-gradient(to right, #1d4ed8 0%, #4338ca 50%, #0f172a 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 16px;
     padding: 1rem 1.15rem;
@@ -318,10 +317,9 @@
     transform: translateY(-1px);
     box-shadow: none !important;
     border-color: rgba(52, 211, 153, 0.45);
-    background: 
-        radial-gradient(110% 130% at 88% 12%, rgba(16, 185, 129, 0.32) 0%, transparent 65%),
-        radial-gradient(100% 120% at 10% 88%, rgba(59, 130, 246, 0.28) 0%, transparent 60%),
-        linear-gradient(135deg, #0e1b33 0%, #122f52 42%, #0a3a46 80%, #085248 100%);
+    background:
+        radial-gradient(300px 300px at 96% 110%, rgba(255, 255, 255, 0.09) 0%, transparent 70%),
+        linear-gradient(to right, #2563eb 0%, #4f46e5 50%, #1e293b 100%);
 }
 
 .ur-direct-card:hover::before {
