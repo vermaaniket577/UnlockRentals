@@ -642,40 +642,40 @@
 }
 
 .ur-plan-card__cta-btn--secondary {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #0f172a 100%);
+    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
     color: #ffffff !important;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .ur-plan-card__cta-btn--secondary:hover {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, #0284c7 0%, #0891b2 100%);
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transform: translateY(-2px);
 }
 
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary {
-    background: linear-gradient(135deg, #0f172a 0%, #163a5f 55%, #1e3a8a 100%);
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
     color: #ffffff !important;
-    border: 1px solid rgba(229, 180, 91, 0.55);
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(253, 230, 138, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary:hover {
-    background: linear-gradient(135deg, #163a5f 0%, #1e3a8a 60%, #0f172a 100%);
-    border-color: rgba(229, 180, 91, 0.8);
-    box-shadow: 0 14px 32px rgba(22, 58, 95, 0.42), inset 0 1px 0 rgba(253, 230, 138, 0.32);
+    background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 14px 32px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     transform: translateY(-2px);
 }
 
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary .pay-now-icon {
-    color: #fbbf24;
+    color: #ffffff;
 }
 
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary .pay-amount-pill {
-    background: rgba(229, 180, 91, 0.2);
-    color: #fde68a;
-    border: 1px solid rgba(229, 180, 91, 0.45);
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .ur-plan-card__cta-btn .pay-now-icon {
