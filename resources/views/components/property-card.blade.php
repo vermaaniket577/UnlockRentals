@@ -92,9 +92,20 @@
 
     $fallbackPhotos = \App\Models\PropertyImage::VERIFIED_REAL_PHOTOS;
     $cardFallbackPhoto = $fallbackPhotos[abs((int)$property->id) % count($fallbackPhotos)];
+
+    $cardOwner = $property->relationLoaded('owner') ? $property->owner : ($property->relationLoaded('user') ? $property->user : null);
+    $cardOwnerName = trim((string) ($cardOwner?->name ?? ''));
+    $showCardOwner = $cardOwnerName !== '' && !preg_match('/\b(admin|administrator|root|system)\b/i', $cardOwnerName) && ($cardOwner?->role !== 'admin');
+    $postedAgo = $property->created_at ? $property->created_at->diffForHumans(null, true) . ' ago' : null;
+    $isVerifiedListing = $property->isApproved() && (!empty($cardOwner?->phone_verified_at) || $property->is_featured);
+    $contactReturnUrl = $propertyUrl . '?open_contact=1#property-price-card';
+    $cardUser = auth()->user();
+    $cardCanView = $cardUser && $cardUser->canViewContact($property);
+    $cardUnlocked = $cardUser && ($cardUser->isAdmin() || $cardUser->id === $property->user_id || $cardUser->hasViewedContact($property));
+    $cardPhone = !empty($property->contact_phone) ? $property->contact_phone : ($cardOwner?->phone ?? '');
 @endphp
 
-<article class="property-rental-card group relative flex flex-col h-auto sm:h-full bg-white dark:bg-slate-900 rounded-xl sm:rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+<article class="property-rental-card group relative flex flex-col h-auto sm:h-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
     id="property-card-{{ $property->id }}"
     data-property-card="true"
     data-property-id="{{ $property->id }}"
@@ -149,6 +160,20 @@
                     @endforeach
                 </div>
 
+
+                {{-- Carousel Prev / Next Arrows (appear on hover) --}}
+                <button type="button"
+                        onclick="event.preventDefault(); event.stopPropagation(); window.cardSliderPrev({{ $property->id }});"
+                        class="absolute left-1.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-xs cursor-pointer"
+                        aria-label="Previous photo">
+                    <i class="ph-bold ph-caret-left text-xs"></i>
+                </button>
+                <button type="button"
+                        onclick="event.preventDefault(); event.stopPropagation(); window.cardSliderNext({{ $property->id }});"
+                        class="absolute right-1.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-xs cursor-pointer"
+                        aria-label="Next photo">
+                    <i class="ph-bold ph-caret-right text-xs"></i>
+                </button>
 
                 {{-- Micro Pagination Dots (Centered at bottom, z-20) --}}
                 <div class="card-slider-dots absolute bottom-1.5 sm:bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/50 backdrop-blur-xs pointer-events-auto"
@@ -272,11 +297,19 @@
             </div>
         </div>
 
-        {{-- Bottom Left: Unique Post ID Badge on Image --}}
-        <div class="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 z-20 pointer-events-none">
-            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/95 text-slate-800 text-[8px] sm:text-[9px] font-mono font-black shadow-xs border border-white/80 tracking-tight">
+        {{-- Bottom Left: Unique Post ID & Wishlist Heart --}}
+        <div class="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 z-20 flex items-center gap-1.5">
+            <span class="pointer-events-none inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white/95 text-slate-800 text-[8px] sm:text-[9px] font-mono font-black shadow-xs border border-white/80 tracking-tight">
                 <span class="text-blue-600 font-bold">#</span>{{ $property->id }}
             </span>
+            <button type="button"
+                    data-wishlist-id="{{ $property->id }}"
+                    onclick="event.preventDefault(); event.stopPropagation(); @guest window.openAuthModal('login', '{{ $propertyUrl }}'); @else window.toggleCardWishlist({{ $property->id }}, this); @endguest"
+                    class="w-6 h-6 rounded-full bg-white/95 hover:bg-white text-slate-600 hover:text-rose-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                    title="Save to Wishlist"
+                    aria-label="Save {{ $cleanTitle }} to wishlist">
+                <i class="ph-bold ph-heart text-[11px]"></i>
+            </button>
         </div>
     </div>
 
@@ -322,8 +355,29 @@
             </div>
         </div>
 
-        {{-- C. Price and Action Section (Compact Anchored Base) --}}
-        <div class="flex items-center justify-between pt-1.5 sm:pt-2 mt-auto border-t border-slate-100 dark:border-slate-800 gap-1">
+        {{-- C. Owner / Timestamp Meta & Price + Action Section --}}
+        @if($showCardOwner || $postedAgo || $isVerifiedListing)
+            <div class="flex items-center justify-between gap-2 text-[9.5px] sm:text-[10.5px] text-slate-500 dark:text-slate-400 pt-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    @if($showCardOwner)
+                        <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-black text-[8px] flex items-center justify-center shrink-0">
+                            {{ strtoupper(substr($cardOwnerName, 0, 1)) }}
+                        </span>
+                        <span class="truncate font-semibold text-slate-700 dark:text-slate-300">{{ $cardOwnerName }}</span>
+                    @endif
+                    @if($isVerifiedListing)
+                        <span class="inline-flex items-center gap-0.5 text-emerald-600 font-bold shrink-0" title="Verified Listing">
+                            <i class="ph-fill ph-seal-check text-[11px]"></i>
+                        </span>
+                    @endif
+                </div>
+                @if($postedAgo)
+                    <span class="shrink-0 text-[9px] text-slate-400">{{ $postedAgo }}</span>
+                @endif
+            </div>
+        @endif
+
+        <div class="flex items-center justify-between pt-1.5 sm:pt-2 mt-auto border-t border-slate-100 dark:border-slate-800 gap-1.5">
             {{-- Compact Price Display --}}
             <div class="flex flex-col min-w-0 flex-1">
                 @if($hasFixedPrice)
@@ -341,13 +395,37 @@
                 @endif
             </div>
 
-            {{-- Compact Action Button (Always accessible without login) --}}
-            <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-600 group-hover:bg-blue-700 active:bg-blue-800 text-white text-[10px] sm:text-[11px] font-bold rounded-lg shadow-xs hover:shadow transition-all shrink-0"
-                  style="color: #ffffff !important;">
-                <span class="hidden xs:inline sm:inline" style="color: #ffffff !important;">View Details</span>
-                <span class="xs:hidden sm:hidden" style="color: #ffffff !important;">View</span>
-                <i class="ph-bold ph-arrow-right text-[9px] sm:text-[10px] group-hover:translate-x-0.5 transition-transform" style="color: #ffffff !important;"></i>
-            </span>
+            {{-- Contact + View Details Actions --}}
+            <div class="flex items-center gap-1.5 relative z-20 shrink-0">
+                @if($cardUnlocked && !empty($cardPhone))
+                    <a href="tel:{{ $cardPhone }}"
+                       onclick="event.stopPropagation();"
+                       class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-all"
+                       title="Call Owner">
+                        <i class="ph-bold ph-phone-call text-xs"></i>
+                    </a>
+                @else
+                    <button type="button"
+                            @guest
+                                onclick="event.preventDefault(); event.stopPropagation(); window.openAuthModal('login', '{{ $contactReturnUrl }}');"
+                            @elseif($cardCanView)
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='{{ $propertyUrl }}#property-price-card';"
+                            @else
+                                onclick="event.preventDefault(); event.stopPropagation(); window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
+                            @endguest
+                            class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 border border-slate-200 transition-all cursor-pointer"
+                            title="Contact Owner">
+                        <i class="ph-bold ph-phone text-xs"></i>
+                    </button>
+                @endif
+
+                <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-600 group-hover:bg-blue-700 active:bg-blue-800 text-white text-[10px] sm:text-[11px] font-bold rounded-lg shadow-xs hover:shadow transition-all shrink-0 pointer-events-none"
+                      style="color: #ffffff !important;">
+                    <span class="hidden xs:inline sm:inline" style="color: #ffffff !important;">View Details</span>
+                    <span class="xs:hidden sm:hidden" style="color: #ffffff !important;">View</span>
+                    <i class="ph-bold ph-arrow-right text-[9px] sm:text-[10px] group-hover:translate-x-0.5 transition-transform" style="color: #ffffff !important;"></i>
+                </span>
+            </div>
         </div>
     </div>
 </article>
@@ -651,6 +729,23 @@
             goToSlide(state, index);
             startSlider(state);
         }
+    };
+
+    window.toggleCardWishlist = function(id, btn) {
+        try {
+            const key = 'ur_wishlist_ids';
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            const idx = list.indexOf(id);
+            const icon = btn?.querySelector('i');
+            if (idx === -1) {
+                list.push(id);
+                if (icon) icon.className = 'ph-fill ph-heart text-[11px] text-rose-500';
+            } else {
+                list.splice(idx, 1);
+                if (icon) icon.className = 'ph-bold ph-heart text-[11px]';
+            }
+            localStorage.setItem(key, JSON.stringify(list));
+        } catch (e) {}
     };
 
     window._urCardSliderInit = initCardSliders;
