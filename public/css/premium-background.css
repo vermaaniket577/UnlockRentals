@@ -13,16 +13,43 @@
 }
 
 body.ur-premium-bg {
+    position: relative;
     background-color: var(--ur-bg);
     color: var(--ur-charcoal);
     background-image:
-        radial-gradient(ellipse 85% 50% at 8% 0%, rgba(214, 234, 252, 0.95) 0%, transparent 65%),
-        radial-gradient(ellipse 70% 45% at 92% 6%, rgba(229, 180, 91, 0.22) 0%, transparent 60%),
-        radial-gradient(ellipse 75% 50% at 50% 100%, rgba(214, 234, 252, 0.75) 0%, transparent 70%),
-        linear-gradient(to right, rgba(22, 58, 95, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 58, 95, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        radial-gradient(ellipse 90% 55% at 0% 0%, rgba(191, 224, 255, 0.72) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 50% at 100% 8%, rgba(229, 180, 91, 0.24) 0%, transparent 58%),
+        radial-gradient(ellipse 80% 55% at 50% 55%, rgba(234, 244, 252, 0.55) 0%, transparent 68%),
+        radial-gradient(ellipse 75% 50% at 85% 100%, rgba(229, 180, 91, 0.16) 0%, transparent 65%),
+        repeating-linear-gradient(135deg, rgba(22, 58, 95, 0.022) 0px, rgba(22, 58, 95, 0.022) 1px, transparent 1px, transparent 36px),
+        repeating-linear-gradient(45deg, rgba(22, 58, 95, 0.018) 0px, rgba(22, 58, 95, 0.018) 1px, transparent 1px, transparent 36px);
     background-attachment: scroll;
+}
+
+body.ur-premium-bg::before,
+body.ur-premium-bg::after {
+    content: "";
+    position: fixed;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(72px);
+}
+
+body.ur-premium-bg::before {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(234, 244, 252, 0) 70%);
+}
+
+body.ur-premium-bg::after {
+    width: 380px;
+    height: 380px;
+    bottom: -100px;
+    right: -90px;
+    background: radial-gradient(circle, rgba(229, 180, 91, 0.20) 0%, rgba(255, 253, 248, 0) 70%);
 }
 
 html.dark body.ur-premium-bg {
