@@ -86,7 +86,7 @@
                     </a>
                     
                     {{-- Desktop Post Property Free Navy Button --}}
-                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold rounded-full shadow-sm shadow-orange-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="nav-post-free" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
+                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="nav-post-free" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs text-white"></i>
                         <span class="text-white">Post Property Free</span>
                     </a>
@@ -96,7 +96,7 @@
                         $navPlanName = strtolower($navActivePlan?->plan?->name ?? '');
                         $navBadgeClass = str_contains($navPlanName, 'enterprise') ? 'from-slate-900 to-teal-500' : (str_contains($navPlanName, 'platinum') ? 'from-blue-600 to-violet-600' : (str_contains($navPlanName, 'gold') ? 'from-amber-500 to-yellow-300' : 'from-slate-400 to-sky-300'));
                     @endphp
-                    <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold rounded-full shadow-sm shadow-orange-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="nav-add-property" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
+                    <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="nav-add-property" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs text-white"></i>
                         <span class="text-white">Post Property Free</span>
                     </a>
