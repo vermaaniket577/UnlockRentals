@@ -1822,6 +1822,49 @@
         .main-header .ur-header-login-pill:hover i {
             color: #1d4ed8 !important;
         }
+        .main-header .ur-post-property-btn {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%) !important;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            animation: urPostBtnGlow 2.8s ease-in-out infinite !important;
+        }
+        .main-header .ur-post-property-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+            transform: skewX(-20deg);
+            animation: urPostBtnShimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .main-header .ur-post-property-btn > * {
+            position: relative;
+            z-index: 1;
+        }
+        .main-header .ur-post-property-btn i {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .main-header .ur-post-property-btn:hover {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%) !important;
+            transform: translateY(-2px) scale(1.03) !important;
+            box-shadow: 0 10px 26px rgba(249, 115, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+        }
+        .main-header .ur-post-property-btn:hover i {
+            transform: rotate(90deg) scale(1.15) !important;
+        }
+        @keyframes urPostBtnShimmer {
+            0% { left: -75%; }
+            45%, 100% { left: 135%; }
+        }
+        @keyframes urPostBtnGlow {
+            0%, 100% { box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32), 0 0 0 0 rgba(245, 158, 11, 0.35); }
+            50% { box-shadow: 0 8px 22px rgba(249, 115, 22, 0.42), 0 0 0 6px rgba(245, 158, 11, 0); }
+        }
     </style>
 
     <header class="main-header" style="z-index: 9999; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; padding: 0 28px; height: 64px; min-height: 64px; background: #ffffff !important; border-bottom: 1px solid #e2e8f0 !important; position: relative !important;">
@@ -1893,7 +1936,7 @@
             @if (Route::has('login'))
                 @auth
                     {{-- Desktop Only: Post Ad CTA --}}
-                    <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
+                    <a href="{{ route('properties.create') }}" class="ur-post-property-btn hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
                     </a>
@@ -2117,7 +2160,7 @@
                         <i class="ph ph-user text-base" style="font-size: 17px !important; color: #475569 !important;"></i>
                         <span>Login / Sign Up</span>
                     </a>
-                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
+                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="ur-post-property-btn hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
                     </a>
