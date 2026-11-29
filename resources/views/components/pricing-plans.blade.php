@@ -628,25 +628,53 @@
     overflow: hidden;
 }
 
+.ur-plan-card__cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+    transform: skewX(-20deg);
+    animation: urPlanBtnShimmer 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes urPlanBtnShimmer {
+    0% { left: -75%; }
+    45%, 100% { left: 135%; }
+}
+
+.ur-plan-card__cta-btn > * {
+    position: relative;
+    z-index: 1;
+}
+
 .ur-plan-card__cta-btn--primary,
 .ur-plan-card__cta-btn--secondary,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary {
-    background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
+    background: linear-gradient(to right, #1d4ed8 0%, #4338ca 52%, #0f172a 100%);
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    box-shadow: 0 10px 26px rgba(29, 78, 216, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .ur-plan-card__cta-btn--primary:hover,
 .ur-plan-card__cta-btn--secondary:hover,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary:hover {
-    background: linear-gradient(135deg, #059669 0%, #16a34a 100%);
-    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
-    transform: translateY(-2px);
+    background: linear-gradient(to right, #2563eb 0%, #4f46e5 52%, #1e293b 100%);
+    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    transform: translateY(-2px) scale(1.01);
 }
 
 .ur-plan-card__cta-btn .pay-now-icon {
     font-size: 1.15rem;
+    transition: transform 0.25s ease;
+}
+
+.ur-plan-card__cta-btn:hover .pay-now-icon {
+    transform: scale(1.18) rotate(-8deg);
 }
 
 .ur-plan-card__cta-btn .pay-amount-pill {
