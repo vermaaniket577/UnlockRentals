@@ -497,7 +497,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
     color: #ffffff !important;
     font-size: 0.76rem;
     font-weight: 700;
@@ -515,7 +515,7 @@
 }
 
 .ur-dc-btn:hover {
-    background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    background: linear-gradient(135deg, #059669 0%, #16a34a 100%);
     transform: translateY(-1px);
     box-shadow: none !important;
     filter: brightness(1.08);

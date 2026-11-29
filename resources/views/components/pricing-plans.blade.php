@@ -631,17 +631,17 @@
 .ur-plan-card__cta-btn--primary,
 .ur-plan-card__cta-btn--secondary,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary {
-    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
+    background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .ur-plan-card__cta-btn--primary:hover,
 .ur-plan-card__cta-btn--secondary:hover,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary:hover {
-    background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0369a1 100%);
-    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #059669 0%, #16a34a 100%);
+    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     transform: translateY(-2px);
 }
 
