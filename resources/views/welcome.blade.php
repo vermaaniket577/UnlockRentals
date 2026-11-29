@@ -1763,7 +1763,7 @@
                     <img src="{{ asset('images/logo-icon.png') }}" onerror="this.onerror=null;this.src='/images/logo-icon.png';" alt="Unlock Rentals" title="Unlock Rentals" class="logo-img" width="32" height="32" style="width: 100% !important; height: 100% !important; flex-shrink: 0 !important; object-fit: contain !important;" fetchpriority="high">
                 </div>
                 <div style="display: flex; flex-direction: column; justify-content: center;">
-                    <span class="logo-text" style="font-size: 19px !important; font-weight: 800 !important; letter-spacing: -0.3px !important; white-space: nowrap !important; color: #0f172a !important; line-height: 1 !important;">Unlock<span class="logo-accent" style="color: #f59e0b !important;">Rentals</span></span>
+                    <span class="logo-text" style="font-size: 19px !important; font-weight: 800 !important; letter-spacing: -0.3px !important; white-space: nowrap !important; color: #0f172a !important; line-height: 1 !important;">Unlock<span class="logo-accent" style="color: #2563eb !important;">Rentals</span></span>
                     <span style="font-size: 10px !important; font-weight: 600 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; color: #64748b !important; margin-top: 3px !important; line-height: 1 !important;">Rent • Buy • Sell</span>
                 </div>
             </a>

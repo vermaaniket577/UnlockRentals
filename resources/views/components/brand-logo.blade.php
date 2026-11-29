@@ -27,7 +27,7 @@
     @if($showText)
         <div class="flex flex-col justify-center">
             <span class="{{ $textClass }} leading-none">
-                Unlock<span class="text-amber-500 font-black">Rentals</span>
+                Unlock<span class="text-blue-600 font-black">Rentals</span>
             </span>
             <span class="text-[9.5px] sm:text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-[0.08em] uppercase mt-1 leading-none">Rent &bull; Buy &bull; Sell</span>
         </div>
