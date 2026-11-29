@@ -5500,6 +5500,9 @@
     @guest
         <x-auth-modal />
     @endguest
+    @auth
+        <x-payment-plan-modal />
+    @endauth
 
     @include('components.idle-logout')
     <x-subscription.payment-success-modal />

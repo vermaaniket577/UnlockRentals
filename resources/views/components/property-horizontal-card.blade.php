@@ -432,26 +432,76 @@
             </div>
 
             {{-- Right: Action Buttons (View Number & Contact) --}}
+            @php
+                $hUser = auth()->user();
+                $hUnlocked = $hUser && ($hUser->isAdmin() || $hUser->id === $property->user_id || $hUser->hasViewedContact($property));
+                $hCanView = $hUser && $hUser->canViewContact($property);
+                $hContactReturnUrl = $propertyUrl . '?open_contact=1#property-price-card';
+                $hPlanPurpose = $isRent ? 'rent' : 'buy';
+            @endphp
             <div class="hcard-actions flex items-center gap-2 shrink-0">
-                
-                {{-- Button 1: "View Number" --}}
-                <button type="button"
-                        onclick="revealCardPhoneNumber({{ $property->id }}, '{{ $ownerPhone }}', this)"
-                        class="view-number-btn h-9 px-3.5 sm:px-4 rounded-xl border border-blue-600 text-blue-600 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 text-[12px] font-semibold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs whitespace-nowrap"
-                        data-phone="{{ $ownerPhone }}">
-                    <i class="ph-bold ph-phone text-xs"></i>
-                    <span class="btn-text">View Number</span>
-                </button>
+                @if($hUnlocked)
+                    {{-- Button 1: "View Number" (Already unlocked/owner/admin) --}}
+                    <button type="button"
+                            onclick="revealCardPhoneNumber({{ $property->id }}, '{{ $ownerPhone }}', this)"
+                            class="view-number-btn h-9 px-3.5 sm:px-4 rounded-xl border border-blue-600 text-blue-600 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 text-[12px] font-semibold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs whitespace-nowrap"
+                            data-phone="{{ $ownerPhone }}">
+                        <i class="ph-bold ph-phone text-xs"></i>
+                        <span class="btn-text">View Number</span>
+                    </button>
 
-                {{-- Button 2: "📞 Contact" --}}
-                <a href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Hello, I am interested in your property: ' . $cleanTitle . ' on UnlockRentals (' . $propertyUrl . ')') }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="h-9 px-3.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold transition-all active:scale-95 shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                   style="color: #ffffff !important;">
-                    <i class="ph-bold ph-chat-circle-dots text-xs" style="color: #ffffff !important;"></i>
-                    <span style="color: #ffffff !important;">Contact</span>
-                </a>
+                    {{-- Button 2: "Contact" --}}
+                    <a href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Hello, I am interested in your property: ' . $cleanTitle . ' on UnlockRentals (' . $propertyUrl . ')') }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="h-9 px-3.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold transition-all active:scale-95 shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                       style="color: #ffffff !important;">
+                        <i class="ph-bold ph-chat-circle-dots text-xs" style="color: #ffffff !important;"></i>
+                        <span style="color: #ffffff !important;">Contact</span>
+                    </a>
+                @elseif($hCanView)
+                    <form method="POST" action="{{ route('properties.unlock-contact', $property) }}" class="inline-flex">
+                        @csrf
+                        <button type="submit"
+                                class="view-number-btn h-9 px-3.5 sm:px-4 rounded-xl border border-blue-600 text-blue-600 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 text-[12px] font-semibold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs whitespace-nowrap">
+                            <i class="ph-bold ph-phone text-xs"></i>
+                            <span class="btn-text">View Number</span>
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ route('properties.unlock-contact', $property) }}" class="inline-flex">
+                        @csrf
+                        <button type="submit"
+                                class="h-9 px-3.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold transition-all active:scale-95 shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                                style="color: #ffffff !important;">
+                            <i class="ph-bold ph-chat-circle-dots text-xs" style="color: #ffffff !important;"></i>
+                            <span style="color: #ffffff !important;">Contact</span>
+                        </button>
+                    </form>
+                @else
+                    {{-- Not logged in -> Login popup; Logged in without plan -> Payment Plan popup --}}
+                    <button type="button"
+                            @guest
+                                onclick="window.openAuthModal('login', '{{ $hContactReturnUrl }}')"
+                            @else
+                                onclick="window.openPaymentPlanModal('{{ $hPlanPurpose }}')"
+                            @endguest
+                            class="view-number-btn h-9 px-3.5 sm:px-4 rounded-xl border border-blue-600 text-blue-600 hover:bg-blue-50/80 dark:hover:bg-blue-950/40 text-[12px] font-semibold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs whitespace-nowrap">
+                        <i class="ph-bold ph-phone text-xs"></i>
+                        <span class="btn-text">View Number</span>
+                    </button>
+
+                    <button type="button"
+                            @guest
+                                onclick="window.openAuthModal('login', '{{ $hContactReturnUrl }}')"
+                            @else
+                                onclick="window.openPaymentPlanModal('{{ $hPlanPurpose }}')"
+                            @endguest
+                            class="h-9 px-3.5 sm:px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold transition-all active:scale-95 shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                            style="color: #ffffff !important;">
+                        <i class="ph-bold ph-chat-circle-dots text-xs" style="color: #ffffff !important;"></i>
+                        <span style="color: #ffffff !important;">Contact</span>
+                    </button>
+                @endif
             </div>
 
         </div>

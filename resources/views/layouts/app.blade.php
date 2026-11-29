@@ -611,6 +611,9 @@
     @guest
         <x-auth-modal />
     @endguest
+    @auth
+        <x-payment-plan-modal />
+    @endauth
 
     @include('components.cookie-consent')
     @include('components.exit-intent-modal')

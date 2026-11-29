@@ -650,7 +650,7 @@ window.modalVerifyLoginOtp = async function() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ phone: phone, otp: otp })
+            body: JSON.stringify({ phone: phone, otp: otp, redirect: window.authModalTargetUrl || '' })
         });
 
         const data = await res.json();
@@ -871,7 +871,8 @@ window.modalSubmitRegisterWithMobile = async function() {
                 email: email,
                 password: password,
                 password_confirmation: password_confirmation,
-                role: 'tenant'
+                role: 'tenant',
+                redirect: window.authModalTargetUrl || ''
             })
         });
 

@@ -104,6 +104,7 @@
     if (strlen($cleanWa) === 10) { $cleanWa = '91' . $cleanWa; }
     $waMessage = urlencode("Hello, I am interested in this property on UnlockRentals.\nProperty: #{$property->id} ({$property->title})\nPrice: ₹" . number_format($property->price, 0) . "\nLink: " . route('properties.show', $property));
     $waUrl = "https://wa.me/{$cleanWa}?text={$waMessage}";
+    $contactReturnUrl = route('properties.show', $property) . '?open_contact=1#property-price-card';
 
     $fallbackPhotos = \App\Models\PropertyImage::VERIFIED_REAL_PHOTOS;
     $propFallbackPhoto = $fallbackPhotos[abs((int)$property->id) % count($fallbackPhotos)];
@@ -989,31 +990,49 @@
                     </div>
 
                     {{-- Direct Phone Number Box --}}
-                    <div class="p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base shrink-0">
-                                <i class="ph-bold ph-phone"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-400 font-medium">DIRECT OWNER CONTACT</span>
-                                @if($isOwnerOrAdmin || $hasViewed)
+                    @if($isOwnerOrAdmin || $hasViewed)
+                        <div class="p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base shrink-0">
+                                    <i class="ph-bold ph-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-slate-400 font-medium">DIRECT OWNER CONTACT</span>
                                     <a href="tel:{{ $displayPhone }}" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 block">
                                         {{ $displayPhone }}
                                     </a>
-                                @else
-                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 block font-mono">
-                                        +91 98XXX XXXXX
-                                    </span>
-                                @endif
+                                </div>
                             </div>
-                        </div>
-
-                        @if($isOwnerOrAdmin || $hasViewed)
                             <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10.5px] font-bold">
                                 Unlocked
                             </span>
-                        @endif
-                    </div>
+                        </div>
+                    @else
+                        <button type="button"
+                                @guest
+                                    onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
+                                @elseif($canView)
+                                    onclick="document.getElementById('ur-unlock-contact-form')?.submit();"
+                                @else
+                                    onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
+                                @endguest
+                                class="w-full text-left p-3 bg-white dark:bg-slate-800 hover:border-blue-400 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between transition-all cursor-pointer">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base shrink-0">
+                                    <i class="ph-bold ph-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-slate-400 font-medium">DIRECT OWNER CONTACT</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 block font-mono">
+                                        +91 98XXX XXXXX
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10.5px] font-bold">
+                                View Contact
+                            </span>
+                        </button>
+                    @endif
 
                     {{-- Primary Contact Action Buttons --}}
                     <div class="space-y-2 pt-1">
@@ -1025,58 +1044,82 @@
                                 <span style="color: #ffffff !important;">Call Direct Owner</span>
                             </a>
                         @elseif($canView)
-                            <form method="POST" action="{{ route('properties.unlock-contact', $property) }}">
+                            <form id="ur-unlock-contact-form" method="POST" action="{{ route('properties.unlock-contact', $property) }}">
                                 @csrf
                                 <button type="submit"
                                         class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                                         style="color: #ffffff !important;">
                                     <i class="ph-bold ph-lock-key-open text-lg" style="color: #ffffff !important;"></i>
-                                    <span style="color: #ffffff !important;">Unlock Contact (Free - 0% Brokerage)</span>
+                                    <span style="color: #ffffff !important;">View Contact Details</span>
                                 </button>
                             </form>
                         @else
                             @guest
                                 <button type="button"
-                                        onclick="window.openAuthModal('login', window.location.href);"
+                                        onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
                                         class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                                         style="color: #ffffff !important;">
                                     <i class="ph-bold ph-lock-key text-lg" style="color: #ffffff !important;"></i>
-                                    <span style="color: #ffffff !important;">Unlock Contact (Free - 0% Brokerage)</span>
+                                    <span style="color: #ffffff !important;">View Contact Details</span>
                                 </button>
                             @else
-                                <a href="{{ route('plans.index', ['billing' => $isSale ? 'yearly' : 'monthly', 'purpose' => $isSale ? 'buy' : 'rent']) }}"
-                                   class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-                                   style="color: #ffffff !important;">
+                                <button type="button"
+                                        onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
+                                        class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                                        style="color: #ffffff !important;">
                                     <i class="ph-bold ph-lock-key text-lg" style="color: #ffffff !important;"></i>
-                                    <span style="color: #ffffff !important;">Unlock Contact (Free - 0% Brokerage)</span>
-                                </a>
+                                    <span style="color: #ffffff !important;">View Contact Details</span>
+                                </button>
                             @endguest
                         @endif
 
                         {{-- Secondary CTA: WhatsApp Direct Chat --}}
-                        <a href="{{ $waUrl }}" target="_blank"
-                           class="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#1DA851] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-                           style="color: #ffffff !important;">
-                            <i class="ph-bold ph-whatsapp-logo text-lg" style="color: #ffffff !important;"></i>
-                            <span style="color: #ffffff !important;">Chat on WhatsApp</span>
-                        </a>
+                        @if($isOwnerOrAdmin || $hasViewed)
+                            <a href="{{ $waUrl }}" target="_blank"
+                               class="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#1DA851] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                               style="color: #ffffff !important;">
+                                <i class="ph-bold ph-whatsapp-logo text-lg" style="color: #ffffff !important;"></i>
+                                <span style="color: #ffffff !important;">Chat on WhatsApp</span>
+                            </a>
+                        @else
+                            <button type="button"
+                                    @guest
+                                        onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
+                                    @elseif($canView)
+                                        onclick="document.getElementById('ur-unlock-contact-form')?.submit();"
+                                    @else
+                                        onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
+                                    @endguest
+                                    class="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#1DA851] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                                    style="color: #ffffff !important;">
+                                <i class="ph-bold ph-whatsapp-logo text-lg" style="color: #ffffff !important;"></i>
+                                <span style="color: #ffffff !important;">Chat on WhatsApp</span>
+                            </button>
+                        @endif
 
                         {{-- Tertiary CTA: Schedule Free Visit --}}
-                        @auth
+                        @if($isOwnerOrAdmin || $canView)
                             <button type="button"
                                     onclick="openBookVisitModal()"
                                     class="w-full py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98">
                                 <i class="ph-bold ph-calendar-check text-base text-blue-600"></i>
                                 <span>Schedule a Visit</span>
                             </button>
-                        @else
+                        @elseif(auth()->check())
                             <button type="button"
-                                    onclick="window.openAuthModal('login', window.location.href);"
+                                    onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
                                     class="w-full py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98">
                                 <i class="ph-bold ph-calendar-check text-base text-blue-600"></i>
                                 <span>Schedule a Visit</span>
                             </button>
-                        @endauth
+                        @else
+                            <button type="button"
+                                    onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
+                                    class="w-full py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98">
+                                <i class="ph-bold ph-calendar-check text-base text-blue-600"></i>
+                                <span>Schedule a Visit</span>
+                            </button>
+                        @endif
                     </div>
 
                 </div>
@@ -1119,21 +1162,28 @@
     <div class="max-w-md mx-auto flex items-center gap-3">
         
         {{-- Button 1: Schedule Visit --}}
-        @auth
+        @if($isOwnerOrAdmin || $canView)
             <button type="button"
                     onclick="openBookVisitModal()"
                     class="flex-1 py-3 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
                 <i class="ph-bold ph-calendar-blank text-base"></i>
                 <span>Schedule Visit</span>
             </button>
-        @else
+        @elseif(auth()->check())
             <button type="button"
-                    onclick="window.openAuthModal('login', window.location.href);"
+                    onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
                     class="flex-1 py-3 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
                 <i class="ph-bold ph-calendar-blank text-base"></i>
                 <span>Schedule Visit</span>
             </button>
-        @endauth
+        @else
+            <button type="button"
+                    onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
+                    class="flex-1 py-3 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                <i class="ph-bold ph-calendar-blank text-base"></i>
+                <span>Schedule Visit</span>
+            </button>
+        @endif
 
         {{-- Button 2: Chat & Call Owner --}}
         @if($isOwnerOrAdmin || $hasViewed)
@@ -1152,24 +1202,25 @@
                                 class="w-full py-3 px-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                                 style="color: #ffffff !important;">
                             <i class="ph-bold ph-lock-key-open text-base" style="color: #ffffff !important;"></i>
-                            <span style="color: #ffffff !important;">Contact Owner</span>
+                            <span style="color: #ffffff !important;">View Contact</span>
                         </button>
                     </form>
                 @else
-                    <a href="{{ $waUrl }}" target="_blank"
-                       class="flex-1 py-3 px-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                       style="color: #ffffff !important;">
-                        <i class="ph-bold ph-chat-circle-dots text-base" style="color: #ffffff !important;"></i>
-                        <span style="color: #ffffff !important;">Contact Owner</span>
-                    </a>
+                    <button type="button"
+                            onclick="window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');"
+                            class="flex-1 py-3 px-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                            style="color: #ffffff !important;">
+                        <i class="ph-bold ph-lock-key text-base" style="color: #ffffff !important;"></i>
+                        <span style="color: #ffffff !important;">View Contact</span>
+                    </button>
                 @endif
             @else
                 <button type="button"
-                        onclick="window.openAuthModal('login', window.location.href);"
+                        onclick="window.openAuthModal('login', '{{ $contactReturnUrl }}');"
                         class="flex-1 py-3 px-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                         style="color: #ffffff !important;">
                     <i class="ph-bold ph-lock-key text-base" style="color: #ffffff !important;"></i>
-                    <span style="color: #ffffff !important;">Contact Owner</span>
+                    <span style="color: #ffffff !important;">View Contact</span>
                 </button>
             @endauth
         @endif
@@ -1565,6 +1616,22 @@
     window.toggleDescription = toggleDescription;
     window.openBookVisitModal = openBookVisitModal;
     window.closeBookVisitModal = closeBookVisitModal;
+
+    // Auto-open payment plan popup when returning from Login popup if user has no active plan
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('open_contact') === '1') {
+            params.delete('open_contact');
+            const cleanQuery = params.toString();
+            const newUrl = window.location.pathname + (cleanQuery ? '?' + cleanQuery : '') + window.location.hash;
+            window.history.replaceState({}, '', newUrl);
+            @if(auth()->check() && !$isOwnerOrAdmin && !$hasViewed && !$canView)
+                if (typeof window.openPaymentPlanModal === 'function') {
+                    window.openPaymentPlanModal('{{ $isSale ? 'buy' : 'rent' }}');
+                }
+            @endif
+        }
+    });
 </script>
 @endpush
 

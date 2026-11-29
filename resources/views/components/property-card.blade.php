@@ -105,27 +105,14 @@
     data-created-at="{{ $property->created_at ? $property->created_at->timestamp : 0 }}"
     data-is-featured="{{ $property->is_featured ? '1' : '0' }}">
 
-    {{-- Accessible Full-Card Overlay Link (Hidden visually to guarantee zero text bleed) --}}
-    @guest
-        <a href="{{ route('login') }}?redirect={{ urlencode($propertyUrl) }}"
-           onclick="event.preventDefault(); event.stopPropagation(); window.openAuthModal('login', '{{ $propertyUrl }}');"
-           data-no-loader="true"
-           data-ur-loader-skip="true"
-           class="absolute inset-0 z-10"
-           style="opacity: 0; font-size: 0; line-height: 0; text-indent: -9999px; overflow: hidden;"
-           aria-label="View {{ $cleanTitle }}"
-           title="Sign in to view {{ $cleanTitle }}">
-            <span class="sr-only">View {{ $cleanTitle }}</span>
-        </a>
-    @else
-        <a href="{{ $propertyUrl }}"
-           class="absolute inset-0 z-10"
-           style="opacity: 0; font-size: 0; line-height: 0; text-indent: -9999px; overflow: hidden;"
-           aria-label="View {{ $cleanTitle }}"
-           title="View {{ $cleanTitle }}">
-            <span class="sr-only">View {{ $cleanTitle }}</span>
-        </a>
-    @endguest
+    {{-- Accessible Full-Card Overlay Link (All users can view properties without login) --}}
+    <a href="{{ $propertyUrl }}"
+       class="absolute inset-0 z-10"
+       style="opacity: 0; font-size: 0; line-height: 0; text-indent: -9999px; overflow: hidden;"
+       aria-label="View {{ $cleanTitle }}"
+       title="View {{ $cleanTitle }}">
+        <span class="sr-only">View {{ $cleanTitle }}</span>
+    </a>
 
     @php
         $isEager = !empty($eager) || (isset($loop) && $loop->index < 4);
@@ -354,27 +341,13 @@
                 @endif
             </div>
 
-            {{-- Compact Action Button --}}
-            @guest
-                <button type="button"
-                        onclick="event.preventDefault(); event.stopPropagation(); window.openAuthModal('login', '{{ $propertyUrl }}');"
-                        data-no-loader="true"
-                        data-ur-loader-skip="true"
-                        class="inline-flex items-center justify-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-[10px] sm:text-[11px] font-bold rounded-lg shadow-xs hover:shadow transition-all relative z-20 shrink-0 cursor-pointer active:scale-95"
-                        style="color: #ffffff !important;"
-                        title="Sign in to view details">
-                    <span class="hidden xs:inline sm:inline" style="color: #ffffff !important;">View Details</span>
-                    <span class="xs:hidden sm:hidden" style="color: #ffffff !important;">View</span>
-                    <i class="ph-bold ph-lock text-[9px] sm:text-[10px]" style="color: #ffffff !important;"></i>
-                </button>
-            @else
-                <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-600 group-hover:bg-blue-700 active:bg-blue-800 text-white text-[10px] sm:text-[11px] font-bold rounded-lg shadow-xs hover:shadow transition-all shrink-0"
-                      style="color: #ffffff !important;">
-                    <span class="hidden xs:inline sm:inline" style="color: #ffffff !important;">View Details</span>
-                    <span class="xs:hidden sm:hidden" style="color: #ffffff !important;">View</span>
-                    <i class="ph-bold ph-arrow-right text-[9px] sm:text-[10px] group-hover:translate-x-0.5 transition-transform" style="color: #ffffff !important;"></i>
-                </span>
-            @endguest
+            {{-- Compact Action Button (Always accessible without login) --}}
+            <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-600 group-hover:bg-blue-700 active:bg-blue-800 text-white text-[10px] sm:text-[11px] font-bold rounded-lg shadow-xs hover:shadow transition-all shrink-0"
+                  style="color: #ffffff !important;">
+                <span class="hidden xs:inline sm:inline" style="color: #ffffff !important;">View Details</span>
+                <span class="xs:hidden sm:hidden" style="color: #ffffff !important;">View</span>
+                <i class="ph-bold ph-arrow-right text-[9px] sm:text-[10px] group-hover:translate-x-0.5 transition-transform" style="color: #ffffff !important;"></i>
+            </span>
         </div>
     </div>
 </article>

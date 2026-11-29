@@ -161,6 +161,30 @@ class AuthController extends Controller
     }
 
     /**
+     * Resolve a safe same-origin post-login/post-register redirect URL.
+     */
+    public static function resolveSafeRedirect(Request $request, User $user): string
+    {
+        $raw = trim((string) $request->input('redirect', ''));
+        if ($raw !== '') {
+            $parsedHost = strtolower(preg_replace('/^www\./', '', (string) parse_url($raw, PHP_URL_HOST)));
+            $reqHost = strtolower(preg_replace('/^www\./', '', (string) $request->getHost()));
+            $path = '/' . ltrim((string) parse_url($raw, PHP_URL_PATH), '/');
+
+            $isRelative = str_starts_with($raw, '/') && !str_starts_with($raw, '//');
+            $isSameHost = $parsedHost !== '' && $parsedHost === $reqHost;
+            $isAuthPage = (bool) preg_match('#^/(login|register|logout)\b#i', $path);
+            $isHomepageForAdmin = $user->isAdmin() && $path === '/';
+
+            if (($isRelative || $isSameHost) && !$isAuthPage && !$isHomepageForAdmin) {
+                return $raw;
+            }
+        }
+
+        return $user->isAdmin() ? route('admin.dashboard') : route('home');
+    }
+
+    /**
      * Show the login form.
      */
     public function showLogin()
@@ -197,7 +221,7 @@ class AuthController extends Controller
                 cookie()->queue(cookie()->forever('is_mobile_app', '1'));
             }
 
-            $targetUrl = auth()->user()->isAdmin() ? route('admin.dashboard') : route('home');
+            $targetUrl = self::resolveSafeRedirect($request, auth()->user());
 
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json([
@@ -280,7 +304,7 @@ class AuthController extends Controller
             cookie()->queue(cookie()->forever('is_mobile_app', '1'));
         }
 
-        $targetUrl = $user->isAdmin() ? route('admin.dashboard') : route('home');
+        $targetUrl = self::resolveSafeRedirect($request, $user);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([

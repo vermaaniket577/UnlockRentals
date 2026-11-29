@@ -160,7 +160,7 @@ class OtpController extends Controller
             cookie()->queue(cookie()->forever('is_mobile_app', '1'));
         }
 
-        $redirect = route('home');
+        $redirect = \App\Http\Controllers\AuthController::resolveSafeRedirect($request, $user);
 
         return response()->json([
             'success'  => true,
