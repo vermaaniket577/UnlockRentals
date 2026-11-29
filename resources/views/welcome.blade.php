@@ -1749,8 +1749,9 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/premium-background.css') }}?v={{ file_exists(public_path('css/premium-background.css')) ? filemtime(public_path('css/premium-background.css')) : '1' }}">
 </head>
-<body>
+<body class="ur-premium-bg">
 
     {{-- Premium Page Loader --}}
     @include('components.page-loader')

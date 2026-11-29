@@ -430,8 +430,9 @@
     <meta property="al:web:url" content="{{ url()->full() }}">
 
     @stack('head')
+    <link rel="stylesheet" href="{{ asset('css/premium-background.css') }}?v={{ file_exists(public_path('css/premium-background.css')) ? filemtime(public_path('css/premium-background.css')) : '1' }}">
 </head>
-<body class="min-h-screen bg-white text-zinc-800 font-sans antialiased font-normal selection:bg-[#2563EB]/30 selection:text-zinc-900 dark:bg-slate-950 dark:text-slate-200 overflow-x-hidden w-full max-w-full">
+<body class="ur-premium-bg min-h-screen bg-white text-zinc-800 font-sans antialiased font-normal selection:bg-[#2563EB]/30 selection:text-zinc-900 dark:bg-slate-950 dark:text-slate-200 overflow-x-hidden w-full max-w-full">
 
     {{-- Smart Mobile App Auto-Handoff & Open in App Banner --}}
     @include('components.smart-app-banner')
