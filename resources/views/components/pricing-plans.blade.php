@@ -413,37 +413,57 @@
     50% { transform: translateX(5px); }
 }
 
+.ur-plan-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+}
+
 .ur-plan-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 52px rgba(15, 23, 42, 0.11);
 }
 
 .ur-plan-card--silver {
-    background: #ffffff;
-    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 28%);
+    border: 1.5px solid rgba(15, 23, 42, 0.08);
 }
 
 .ur-plan-card--gold {
-    background: #ffffff;
-    border: 2.5px solid #2563eb;
-    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.14);
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 34%);
+    border: 2px solid #2563eb;
+    box-shadow: 0 20px 50px rgba(37, 99, 235, 0.16);
+}
+
+.ur-plan-card--gold::before {
+    height: 5px;
+    background: linear-gradient(90deg, #2563eb, #4f46e5, #06b6d4);
 }
 
 .ur-plan-card--gold .ur-plan-card__badge {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
 }
 
 .ur-plan-card--platinum {
-    background: #ffffff;
-    border: 1.5px solid rgba(15, 23, 42, 0.09);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 30%);
+    border: 1.5px solid rgba(229, 180, 91, 0.45);
+    box-shadow: 0 14px 36px rgba(22, 58, 95, 0.07);
+}
+
+.ur-plan-card--platinum::before {
+    background: linear-gradient(90deg, #163a5f, #e5b45b);
 }
 
 .ur-plan-card--platinum .ur-plan-card__badge {
-    background: linear-gradient(135deg, #0f172a, #334155);
-    color: #ffffff;
+    background: linear-gradient(135deg, #163a5f, #0f172a);
+    color: #fde68a;
+    border: 1px solid rgba(229, 180, 91, 0.4);
 }
 
 .ur-plan-card__badge {
