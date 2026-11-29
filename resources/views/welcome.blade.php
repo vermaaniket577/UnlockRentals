@@ -2877,7 +2877,7 @@
                 width: 100%;
                 height: 100%;
                 min-height: 52px;
-                background: #0d4b8f;
+                background: #2563eb;
                 color: #ffffff;
                 border: none;
                 border-radius: 12px;
@@ -2888,12 +2888,12 @@
                 justify-content: center;
                 gap: 7px;
                 cursor: pointer;
-                box-shadow: 0 4px 14px rgba(13, 75, 143, 0.28);
+                box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
                 transition: all 0.2s ease;
             }
             .ur-hero-btn-search:hover {
-                background: #093769;
-                box-shadow: 0 6px 18px rgba(13, 75, 143, 0.38);
+                background: #1d4ed8;
+                box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
                 transform: translateY(-1px);
             }
             .ur-hero-btn-search:active {
