@@ -1893,7 +1893,6 @@
             @if (Route::has('login'))
                 @auth
                     {{-- Desktop Only: Post Ad CTA --}}
-                    <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
                     <a href="{{ route('properties.create') }}" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm transition-all whitespace-nowrap active:scale-95" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
@@ -2118,7 +2117,6 @@
                         <i class="ph ph-user text-base" style="font-size: 17px !important; color: #475569 !important;"></i>
                         <span>Login / Sign Up</span>
                     </a>
-                    <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-orange-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="background-color: #f97316 !important; color: #ffffff !important;" title="Post Property Free">
                     <a href="{{ route('properties.create') }}" onclick="event.preventDefault(); window.openAuthModal('login');" class="hidden lg:inline-flex items-center gap-1.5 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs xl:text-sm font-bold rounded-full shadow-sm shadow-amber-500/25 transition-all whitespace-nowrap cursor-pointer active:scale-95" id="welcome-desktop-post" style="background-color: #f59e0b !important; color: #ffffff !important;" title="Post Property Free">
                         <i class="ph-bold ph-plus text-xs" style="color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Post Property Free</span>
