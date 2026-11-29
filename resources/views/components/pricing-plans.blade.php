@@ -628,63 +628,33 @@
     overflow: hidden;
 }
 
-.ur-plan-card__cta-btn--primary {
-    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-.ur-plan-card__cta-btn--primary:hover {
-    background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0369a1 100%);
-    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-}
-
-.ur-plan-card__cta-btn--secondary {
-    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.ur-plan-card__cta-btn--secondary:hover {
-    background: linear-gradient(135deg, #0284c7 0%, #0891b2 100%);
-    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    transform: translateY(-2px);
-}
-
+.ur-plan-card__cta-btn--primary,
+.ur-plan-card__cta-btn--secondary,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary {
-    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #f59e0b 100%);
+    color: #0f172a !important;
+    border: 1px solid rgba(202, 138, 4, 0.35);
+    box-shadow: 0 10px 24px rgba(234, 179, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
+.ur-plan-card__cta-btn--primary:hover,
+.ur-plan-card__cta-btn--secondary:hover,
 .ur-plan-card--platinum .ur-plan-card__cta-btn--primary:hover {
-    background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
-    border-color: rgba(255, 255, 255, 0.32);
-    box-shadow: 0 14px 32px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #d97706 100%);
+    border-color: rgba(180, 83, 9, 0.45);
+    box-shadow: 0 14px 30px rgba(234, 179, 8, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     transform: translateY(-2px);
-}
-
-.ur-plan-card--platinum .ur-plan-card__cta-btn--primary .pay-now-icon {
-    color: #ffffff;
-}
-
-.ur-plan-card--platinum .ur-plan-card__cta-btn--primary .pay-amount-pill {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .ur-plan-card__cta-btn .pay-now-icon {
     font-size: 1.15rem;
+    color: #0f172a;
 }
 
 .ur-plan-card__cta-btn .pay-amount-pill {
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(15, 23, 42, 0.1);
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.16);
     padding: 0.22rem 0.6rem;
     border-radius: 9999px;
     font-size: 0.8rem;
