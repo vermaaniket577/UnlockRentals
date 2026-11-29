@@ -364,14 +364,14 @@
     width: 100% !important;
     box-sizing: border-box !important;
     background:
-        radial-gradient(60% 110% at 92% 10%, rgba(251, 191, 36, 0.28) 0%, transparent 60%),
-        radial-gradient(55% 100% at 72% 95%, rgba(34, 211, 238, 0.28) 0%, transparent 60%),
-        radial-gradient(65% 120% at 18% 15%, rgba(129, 140, 248, 0.30) 0%, transparent 62%),
-        linear-gradient(120deg, #0b132b 0%, #1d2d6b 35%, #1e40af 68%, #0e7490 100%) !important;
-    border: 1px solid rgba(147, 197, 253, 0.32) !important;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath d='M0 220 L0 170 L45 170 L45 130 L95 130 L95 165 L140 165 L140 105 L200 105 L200 155 L250 155 L250 120 L310 120 L310 175 L370 175 L370 95 L435 95 L435 160 L490 160 L490 135 L545 135 L545 180 L615 180 L615 110 L680 110 L680 165 L740 165 L740 85 L810 85 L810 150 L865 150 L865 118 L925 118 L925 170 L985 170 L985 95 L1055 95 L1055 155 L1120 155 L1120 125 L1200 125 L1200 220 Z' fill='%23ffffff' fill-opacity='0.06'/%3E%3Ccircle cx='1040' cy='45' r='90' fill='%23fde68a' fill-opacity='0.14'/%3E%3C/svg%3E") bottom center / cover no-repeat,
+        radial-gradient(65% 120% at 90% 12%, rgba(253, 224, 71, 0.24) 0%, transparent 58%),
+        radial-gradient(60% 110% at 12% 85%, rgba(167, 139, 250, 0.30) 0%, transparent 60%),
+        linear-gradient(120deg, #1d4ed8 0%, #2563eb 38%, #0284c7 74%, #0891b2 100%) !important;
+    border: 1px solid rgba(191, 219, 254, 0.45) !important;
     border-radius: 22px !important;
     padding: 1.45rem 1.35rem 1.3rem !important;
-    box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 20px 44px -14px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
     overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
@@ -384,13 +384,13 @@
 .ur-hps-pass-card.ur-dark-pass-card:hover,
 .ur-hps-mobile-card.ur-dark-pass-card:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 24px 50px -12px rgba(30, 64, 175, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-    border-color: rgba(251, 191, 36, 0.55) !important;
+    box-shadow: 0 24px 50px -12px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(253, 224, 71, 0.55) !important;
     background:
-        radial-gradient(65% 120% at 92% 10%, rgba(251, 191, 36, 0.36) 0%, transparent 62%),
-        radial-gradient(60% 110% at 72% 95%, rgba(34, 211, 238, 0.34) 0%, transparent 62%),
-        radial-gradient(70% 125% at 18% 15%, rgba(129, 140, 248, 0.36) 0%, transparent 65%),
-        linear-gradient(120deg, #0f172a 0%, #243680 35%, #2563eb 68%, #0891b2 100%) !important;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath d='M0 220 L0 170 L45 170 L45 130 L95 130 L95 165 L140 165 L140 105 L200 105 L200 155 L250 155 L250 120 L310 120 L310 175 L370 175 L370 95 L435 95 L435 160 L490 160 L490 135 L545 135 L545 180 L615 180 L615 110 L680 110 L680 165 L740 165 L740 85 L810 85 L810 150 L865 150 L865 118 L925 118 L925 170 L985 170 L985 95 L1055 95 L1055 155 L1120 155 L1120 125 L1200 125 L1200 220 Z' fill='%23ffffff' fill-opacity='0.09'/%3E%3Ccircle cx='1040' cy='45' r='96' fill='%23fde68a' fill-opacity='0.18'/%3E%3C/svg%3E") bottom center / cover no-repeat,
+        radial-gradient(68% 125% at 90% 12%, rgba(253, 224, 71, 0.30) 0%, transparent 60%),
+        radial-gradient(65% 115% at 12% 85%, rgba(167, 139, 250, 0.36) 0%, transparent 62%),
+        linear-gradient(120deg, #1e40af 0%, #3b82f6 38%, #0ea5e9 74%, #06b6d4 100%) !important;
 }
 
 .ur-hps-pass-card.ur-dark-pass-card::before,
