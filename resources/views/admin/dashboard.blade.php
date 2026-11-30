@@ -24,14 +24,14 @@
             @endphp
             {{-- Review Pending Button --}}
             <a href="{{ route('admin.properties', ['status' => 'pending']) }}" 
-               class="inline-flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border shadow-xs hover:shadow-md active:scale-95 group select-none {{ $pendingCount > 0 ? 'bg-gradient-to-r from-amber-500 via-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-amber-400/40 shadow-amber-500/25 ring-2 ring-amber-400/20' : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 border-amber-400/40 shadow-amber-500/20' }}"
-               style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;"
+               class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-bold transition-all duration-200 border border-amber-300/40 shadow-md shadow-amber-500/25 hover:shadow-lg hover:shadow-orange-500/35 hover:-translate-y-0.5 active:scale-95 group select-none"
+               style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;"
                title="Review Pending Properties">
-                <span class="flex items-center justify-center w-5 h-5 rounded-lg bg-black/15 text-white shrink-0" style="color: #ffffff !important;">
+                <span class="flex items-center justify-center w-6 h-6 rounded-full shrink-0" style="background: rgba(255, 255, 255, 0.22); color: #ffffff !important;">
                     <i class="ph-bold ph-clock-countdown text-sm" style="color: #ffffff !important;"></i>
                 </span>
-                <span class="font-bold tracking-tight text-white whitespace-nowrap" style="color: #ffffff !important;">Review Pending</span>
-                <span class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-black bg-white/25 text-white border border-white/30 backdrop-blur-xs shrink-0" style="color: #ffffff !important;">
+                <span class="font-bold tracking-tight text-white whitespace-nowrap" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">Review Pending</span>
+                <span class="inline-flex items-center justify-center min-w-[24px] h-5 px-2 rounded-full text-[11px] font-black shrink-0 shadow-xs" style="background: #ffffff; color: #b45309 !important; -webkit-text-fill-color: #b45309 !important;">
                     {{ $pendingCount }}
                 </span>
             </a>
