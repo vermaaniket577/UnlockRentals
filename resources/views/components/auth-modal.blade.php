@@ -369,6 +369,38 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
 }
+#ur-auth-modal button[aria-label="Close modal"] {
+    color: #475569 !important;
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+#ur-auth-modal button[aria-label="Close modal"]:hover {
+    color: #0f172a !important;
+    background-color: #e2e8f0 !important;
+}
+#ur-auth-modal [role="tab"],
+#ur-auth-modal #modal-login-type-phone,
+#ur-auth-modal #modal-login-type-email {
+    border: none !important;
+    outline: none !important;
+}
+#ur-auth-modal button.text-slate-500 {
+    color: #475569 !important;
+    background-color: transparent !important;
+}
+#ur-auth-modal button.text-slate-500:hover {
+    color: #0f172a !important;
+}
+#ur-auth-modal button.text-blue-600 {
+    color: #2563eb !important;
+    background-color: #ffffff !important;
+}
+#ur-auth-modal button.text-emerald-600 {
+    color: #059669 !important;
+}
+#ur-auth-modal button.bg-white.text-emerald-600 {
+    background-color: #ffffff !important;
+}
 </style>
 
 
