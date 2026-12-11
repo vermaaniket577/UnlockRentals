@@ -5,8 +5,8 @@
     <div class="relative w-full max-w-md max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden transform scale-95 transition-all duration-300 my-auto" id="ur-auth-modal-card" style="max-width: 430px !important; width: 100% !important; margin: auto !important;">
         
         {{-- Close Button --}}
-        <button type="button" onclick="window.closeAuthModal()" class="absolute top-3 right-3 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer" title="Close" aria-label="Close modal">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" onclick="window.closeAuthModal()" class="absolute top-3 right-3 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer" style="color: #475569 !important; -webkit-text-fill-color: #475569 !important; background-color: #f1f5f9 !important; border: 1px solid #e2e8f0 !important;" title="Close" aria-label="Close modal">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
 
         {{-- Top Header (Compact & Proportional) --}}
@@ -22,11 +22,11 @@
             </p>
 
             {{-- Primary Tab Switcher --}}
-            <div class="grid grid-cols-2 p-1 mt-2.5 bg-slate-100 dark:bg-slate-800 rounded-xl" role="tablist" aria-label="Authentication Options">
-                <button type="button" role="tab" id="tab-btn-login" aria-selected="true" onclick="window.switchAuthTab('login')" class="py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-blue-600 shadow-xs cursor-pointer">
+            <div class="grid grid-cols-2 p-1 mt-2.5 bg-slate-100 rounded-xl" style="background-color: #f1f5f9 !important;" role="tablist" aria-label="Authentication Options">
+                <button type="button" role="tab" id="tab-btn-login" aria-selected="true" onclick="window.switchAuthTab('login')" class="py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white text-blue-600 shadow-xs cursor-pointer" style="color: #2563eb !important; -webkit-text-fill-color: #2563eb !important; background-color: #ffffff !important;">
                     Sign In
                 </button>
-                <button type="button" role="tab" id="tab-btn-register" aria-selected="false" onclick="window.switchAuthTab('register')" class="py-2 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <button type="button" role="tab" id="tab-btn-register" aria-selected="false" onclick="window.switchAuthTab('register')" class="py-2 text-[12.5px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 cursor-pointer" style="color: #475569 !important; -webkit-text-fill-color: #475569 !important; background-color: transparent !important;">
                     Create Account
                 </button>
             </div>
@@ -44,16 +44,18 @@
             <div id="ur-modal-login-container">
                 
                 {{-- Sub-method selector: Mobile No. vs Email --}}
-                <div class="grid grid-cols-2 p-1 mb-3 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl">
+                <div class="grid grid-cols-2 p-1 mb-3 bg-slate-100/80 rounded-xl" style="background-color: #f1f5f9 !important;">
                     <button type="button" id="modal-login-type-phone" onclick="window.switchLoginMethod('phone')"
-                            class="py-1.5 text-[12px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                            class="py-1.5 text-[12px] font-semibold rounded-lg transition-all bg-white text-emerald-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                            style="color: #059669 !important; -webkit-text-fill-color: #059669 !important; background-color: #ffffff !important;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        <span>Mobile No.</span>
+                        <span style="color: inherit !important; -webkit-text-fill-color: inherit !important;">Mobile No.</span>
                     </button>
                     <button type="button" id="modal-login-type-email" onclick="window.switchLoginMethod('email')"
-                            class="py-1.5 text-[12px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer">
+                            class="py-1.5 text-[12px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer"
+                            style="color: #475569 !important; -webkit-text-fill-color: #475569 !important; background-color: transparent !important;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        <span>Email &amp; Password</span>
+                        <span style="color: inherit !important; -webkit-text-fill-color: inherit !important;">Email &amp; Password</span>
                     </button>
                 </div>
 
@@ -474,11 +476,17 @@ window.switchAuthTab = function(tab) {
         if (loginContainer) loginContainer.classList.add('hidden');
         if (regContainer) regContainer.classList.remove('hidden');
         if (tabReg) {
-            tabReg.className = "py-2.5 text-[13px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-blue-600 shadow-xs cursor-pointer";
+            tabReg.className = "py-2.5 text-[13px] font-semibold rounded-lg transition-all bg-white text-blue-600 shadow-xs cursor-pointer";
+            tabReg.style.setProperty('color', '#2563eb', 'important');
+            tabReg.style.setProperty('-webkit-text-fill-color', '#2563eb', 'important');
+            tabReg.style.setProperty('background-color', '#ffffff', 'important');
             tabReg.setAttribute('aria-selected', 'true');
         }
         if (tabLogin) {
-            tabLogin.className = "py-2.5 text-[13px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white cursor-pointer";
+            tabLogin.className = "py-2.5 text-[13px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 cursor-pointer";
+            tabLogin.style.setProperty('color', '#475569', 'important');
+            tabLogin.style.setProperty('-webkit-text-fill-color', '#475569', 'important');
+            tabLogin.style.setProperty('background-color', 'transparent', 'important');
             tabLogin.setAttribute('aria-selected', 'false');
         }
     } else {
@@ -490,11 +498,17 @@ window.switchAuthTab = function(tab) {
         if (regContainer) regContainer.classList.add('hidden');
         if (loginContainer) loginContainer.classList.remove('hidden');
         if (tabLogin) {
-            tabLogin.className = "py-2.5 text-[13px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-blue-600 shadow-xs cursor-pointer";
+            tabLogin.className = "py-2.5 text-[13px] font-semibold rounded-lg transition-all bg-white text-blue-600 shadow-xs cursor-pointer";
+            tabLogin.style.setProperty('color', '#2563eb', 'important');
+            tabLogin.style.setProperty('-webkit-text-fill-color', '#2563eb', 'important');
+            tabLogin.style.setProperty('background-color', '#ffffff', 'important');
             tabLogin.setAttribute('aria-selected', 'true');
         }
         if (tabReg) {
-            tabReg.className = "py-2.5 text-[13px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white cursor-pointer";
+            tabReg.className = "py-2.5 text-[13px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 cursor-pointer";
+            tabReg.style.setProperty('color', '#475569', 'important');
+            tabReg.style.setProperty('-webkit-text-fill-color', '#475569', 'important');
+            tabReg.style.setProperty('background-color', 'transparent', 'important');
             tabReg.setAttribute('aria-selected', 'false');
         }
     }
@@ -512,13 +526,33 @@ window.switchLoginMethod = function(method) {
     if (method === 'email') {
         if (panelPhone) panelPhone.classList.add('hidden');
         if (formEmail) formEmail.classList.remove('hidden');
-        if (btnEmail) btnEmail.className = "py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-blue-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer";
-        if (btnPhone) btnPhone.className = "py-2 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer";
+        if (btnEmail) {
+            btnEmail.className = "py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white text-blue-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer";
+            btnEmail.style.setProperty('color', '#2563eb', 'important');
+            btnEmail.style.setProperty('-webkit-text-fill-color', '#2563eb', 'important');
+            btnEmail.style.setProperty('background-color', '#ffffff', 'important');
+        }
+        if (btnPhone) {
+            btnPhone.className = "py-2 text-[12.5px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer";
+            btnPhone.style.setProperty('color', '#475569', 'important');
+            btnPhone.style.setProperty('-webkit-text-fill-color', '#475569', 'important');
+            btnPhone.style.setProperty('background-color', 'transparent', 'important');
+        }
     } else {
         if (formEmail) formEmail.classList.add('hidden');
         if (panelPhone) panelPhone.classList.remove('hidden');
-        if (btnPhone) btnPhone.className = "py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer";
-        if (btnEmail) btnEmail.className = "py-2 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 rounded-lg transition-all hover:text-slate-900 dark:hover:text-white flex items-center justify-center gap-1.5 cursor-pointer";
+        if (btnPhone) {
+            btnPhone.className = "py-2 text-[12.5px] font-semibold rounded-lg transition-all bg-white text-emerald-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer";
+            btnPhone.style.setProperty('color', '#059669', 'important');
+            btnPhone.style.setProperty('-webkit-text-fill-color', '#059669', 'important');
+            btnPhone.style.setProperty('background-color', '#ffffff', 'important');
+        }
+        if (btnEmail) {
+            btnEmail.className = "py-2 text-[12.5px] font-medium text-slate-600 rounded-lg transition-all hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer";
+            btnEmail.style.setProperty('color', '#475569', 'important');
+            btnEmail.style.setProperty('-webkit-text-fill-color', '#475569', 'important');
+            btnEmail.style.setProperty('background-color', 'transparent', 'important');
+        }
     }
 };
 

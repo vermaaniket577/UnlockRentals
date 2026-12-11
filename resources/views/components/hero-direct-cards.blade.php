@@ -49,14 +49,14 @@
             <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                 {{-- Filter Tabs: All Plans / Tenant Pass (Rent) / Buyer Pass (Buy) --}}
                 @if($hasRentPlans && $hasBuyPlans)
-                <div class="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700/60" id="urDirectPassFilter">
-                    <button type="button" onclick="filterDirectPassCards('all', this)" class="ur-dp-tab {{ $defaultPurpose === 'all' ? 'active bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap">
+                <div class="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200" style="background-color: #f1f5f9 !important; border-color: #e2e8f0 !important;" id="urDirectPassFilter">
+                    <button type="button" onclick="filterDirectPassCards('all', this)" class="ur-dp-tab {{ $defaultPurpose === 'all' ? 'active bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap" style="color: {{ $defaultPurpose === 'all' ? '#1d4ed8' : '#475569' }} !important; -webkit-text-fill-color: {{ $defaultPurpose === 'all' ? '#1d4ed8' : '#475569' }} !important; background-color: {{ $defaultPurpose === 'all' ? '#ffffff' : 'transparent' }} !important;">
                         All Plans
                     </button>
-                    <button type="button" onclick="filterDirectPassCards('rent', this)" class="ur-dp-tab {{ $defaultPurpose === 'rent' ? 'active bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="filterDirectPassCards('rent', this)" class="ur-dp-tab {{ $defaultPurpose === 'rent' ? 'active bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap" style="color: {{ $defaultPurpose === 'rent' ? '#1d4ed8' : '#475569' }} !important; -webkit-text-fill-color: {{ $defaultPurpose === 'rent' ? '#1d4ed8' : '#475569' }} !important; background-color: {{ $defaultPurpose === 'rent' ? '#ffffff' : 'transparent' }} !important;">
                         Tenant Pass
                     </button>
-                    <button type="button" onclick="filterDirectPassCards('buy', this)" class="ur-dp-tab {{ $defaultPurpose === 'buy' ? 'active bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="filterDirectPassCards('buy', this)" class="ur-dp-tab {{ $defaultPurpose === 'buy' ? 'active bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900' }} px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap" style="color: {{ $defaultPurpose === 'buy' ? '#1d4ed8' : '#475569' }} !important; -webkit-text-fill-color: {{ $defaultPurpose === 'buy' ? '#1d4ed8' : '#475569' }} !important; background-color: {{ $defaultPurpose === 'buy' ? '#ffffff' : 'transparent' }} !important;">
                         Buyer Pass
                     </button>
                 </div>
@@ -1001,12 +1001,18 @@ function filterDirectPassCards(purpose, btn) {
     // Update active tab style
     const tabs = document.querySelectorAll('#urDirectPassFilter .ur-dp-tab');
     tabs.forEach(t => {
-        t.classList.remove('active', 'bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
-        t.classList.add('text-slate-600', 'dark:text-slate-300');
+        t.classList.remove('active', 'bg-white', 'text-blue-700', 'shadow-xs');
+        t.classList.add('text-slate-600');
+        t.style.setProperty('color', '#475569', 'important');
+        t.style.setProperty('-webkit-text-fill-color', '#475569', 'important');
+        t.style.setProperty('background-color', 'transparent', 'important');
     });
     if (btn) {
-        btn.classList.add('active', 'bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
-        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        btn.classList.add('active', 'bg-white', 'text-blue-700', 'shadow-xs');
+        btn.classList.remove('text-slate-600');
+        btn.style.setProperty('color', '#1d4ed8', 'important');
+        btn.style.setProperty('-webkit-text-fill-color', '#1d4ed8', 'important');
+        btn.style.setProperty('background-color', '#ffffff', 'important');
     }
 
     // Filter cards
