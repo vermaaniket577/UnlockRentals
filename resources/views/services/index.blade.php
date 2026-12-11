@@ -23,30 +23,30 @@
         </nav>
 
         {{-- Hero Header & Search Banner --}}
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white p-6 sm:p-10 lg:p-12 mb-10 shadow-xl shadow-blue-900/10">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white p-6 sm:p-10 lg:p-12 mb-10 shadow-xl shadow-blue-900/10" style="background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 52%, #0f172a 100%) !important; color: #ffffff !important;">
             <div class="relative z-10 max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold uppercase tracking-wider text-blue-100 mb-4">
-                    <i class="ph-bold ph-seal-check text-blue-300"></i>
-                    <span>Verified Home & Office Services</span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold uppercase tracking-wider text-blue-100 mb-4" style="background: rgba(255, 255, 255, 0.14) !important; color: #dbeafe !important;">
+                    <i class="ph-bold ph-seal-check text-blue-300" style="color: #93c5fd !important;"></i>
+                    <span style="color: #dbeafe !important;">Verified Home &amp; Office Services</span>
                 </div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white mb-4">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white mb-4" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
                     Find Local Professionals <br class="hidden sm:inline">Near You
                 </h1>
-                <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed mb-8 max-w-2xl">
+                <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed mb-8 max-w-2xl" style="color: #e0e7ff !important; -webkit-text-fill-color: #e0e7ff !important;">
                     Connect directly with trusted electricians, plumbers, carpenters, painters and skilled home experts. Zero brokerage, verified profiles, direct Call and WhatsApp.
                 </p>
 
                 {{-- Interactive Search Bar --}}
-                <form action="{{ route('services.index') }}" method="GET" class="bg-white dark:bg-slate-800 rounded-2xl p-2 sm:p-2.5 shadow-2xl flex flex-col md:flex-row gap-2 border border-slate-200/50 dark:border-slate-700">
+                <form action="{{ route('services.index') }}" method="GET" class="bg-white rounded-2xl p-2 sm:p-2.5 shadow-2xl flex flex-col md:flex-row gap-2 border border-slate-200/50" style="background-color: #ffffff !important; border-color: #e2e8f0 !important;">
                     {{-- Service Selector --}}
-                    <div class="flex-1 flex items-center gap-2.5 px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700">
-                        <i class="ph-bold ph-wrench text-xl text-blue-600"></i>
+                    <div class="flex-1 flex items-center gap-2.5 px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
+                        <i class="ph-bold ph-wrench text-xl text-blue-600" style="color: #2563eb !important;"></i>
                         <div class="flex-1">
-                            <label for="search-category" class="block text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Service Category</label>
-                            <select name="category" id="search-category" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white border-0 p-0 focus:ring-0 cursor-pointer">
-                                <option value="" class="dark:bg-slate-800">All Professional Services</option>
+                            <label for="search-category" class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider" style="color: #334155 !important; -webkit-text-fill-color: #334155 !important;">Service Category</label>
+                            <select name="category" id="search-category" class="w-full bg-transparent text-sm font-semibold text-slate-900 border-0 p-0 focus:ring-0 cursor-pointer" style="color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;">
+                                <option value="">All Professional Services</option>
                                 @foreach($categories as $cat)
-                                    <option value="{{ $cat->slug }}" {{ request('category') == $cat->slug ? 'selected' : '' }} class="dark:bg-slate-800">
+                                    <option value="{{ $cat->slug }}" {{ request('category') == $cat->slug ? 'selected' : '' }}>
                                         {{ $cat->name }}
                                     </option>
                                 @endforeach
@@ -55,11 +55,11 @@
                     </div>
 
                     {{-- Location Input --}}
-                    <div class="flex-1 flex items-center gap-2.5 px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700">
-                        <i class="ph-bold ph-map-pin text-xl text-blue-600"></i>
+                    <div class="flex-1 flex items-center gap-2.5 px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
+                        <i class="ph-bold ph-map-pin text-xl text-blue-600" style="color: #2563eb !important;"></i>
                         <div class="flex-1">
-                            <label for="search-location" class="block text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">City / Locality / Pincode</label>
-                            <input type="text" name="location" id="search-location" value="{{ request('location') }}" placeholder="e.g. Gurgaon, Sector 14, 122001" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white border-0 p-0 focus:ring-0 placeholder:text-slate-400">
+                            <label for="search-location" class="block text-[10px] font-bold text-slate-700 uppercase tracking-wider" style="color: #334155 !important; -webkit-text-fill-color: #334155 !important;">City / Locality / Pincode</label>
+                            <input type="text" name="location" id="search-location" value="{{ request('location') }}" placeholder="e.g. Gurgaon, Sector 14, 122001" class="w-full bg-transparent text-sm font-semibold text-slate-900 border-0 p-0 focus:ring-0 placeholder:text-slate-400" style="color: #0f172a !important; -webkit-text-fill-color: #0f172a !important;">
                         </div>
                     </div>
 
@@ -68,14 +68,14 @@
                     <input type="hidden" name="lng" id="geo-lng" value="{{ request('lng') }}">
 
                     <div class="flex items-center gap-2 p-1">
-                        <button type="button" id="btn-use-geo" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap" title="Detect GPS Location">
-                            <i class="ph-bold ph-crosshair text-blue-600"></i>
-                            <span class="hidden sm:inline">Near Me</span>
+                        <button type="button" id="btn-use-geo" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap" style="background-color: #f8fafc !important; color: #334155 !important; -webkit-text-fill-color: #334155 !important; border-color: #cbd5e1 !important;" title="Detect GPS Location">
+                            <i class="ph-bold ph-crosshair text-blue-600" style="color: #2563eb !important; -webkit-text-fill-color: #2563eb !important;"></i>
+                            <span class="hidden sm:inline" style="color: #334155 !important;">Near Me</span>
                         </button>
 
-                        <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap">
-                            <i class="ph-bold ph-magnifying-glass text-base"></i>
-                            <span>Search</span>
+                        <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
+                            <i class="ph-bold ph-magnifying-glass text-base" style="color: #ffffff !important;"></i>
+                            <span style="color: #ffffff !important;">Search</span>
                         </button>
                     </div>
                 </form>
