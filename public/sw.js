@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unlockrentals-v1.0.6';
+const CACHE_NAME = 'unlockrentals-v1.0.7';
 const OFFLINE_URL = '/offline';
 
 const ASSETS_TO_CACHE = [
@@ -51,10 +51,7 @@ self.addEventListener('fetch', (event) => {
         const isSensitiveRoute = /logout|login|register|delete|checkout|pay|payment|admin|dashboard/i.test(requestUrl.pathname);
 
         if (isSensitiveRoute) {
-            // Sensitive/Session routes: Always Network Only for security and fresh auth state
-            event.respondWith(
-                fetch(event.request).catch(() => caches.match(OFFLINE_URL))
-            );
+            // Sensitive/Session routes: Bypass SW interception so browser handles redirects & auth natively
             return;
         }
 
