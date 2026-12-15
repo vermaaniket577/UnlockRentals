@@ -1,4 +1,4 @@
-const CACHE_NAME = 'unlockrentals-v1.0.7';
+const CACHE_NAME = 'unlockrentals-v1.0.8';
 const OFFLINE_URL = '/offline';
 
 const ASSETS_TO_CACHE = [
@@ -55,24 +55,21 @@ self.addEventListener('fetch', (event) => {
             return;
         }
 
-        // Public browsing routes (properties, plans, search, blogs, home):
-        // Instant Cache Response (0ms page open) + background network update
+        // Public browsing routes: Network-First so app & browser always receive fresh HTML/UI updates
         event.respondWith(
-            caches.open(CACHE_NAME).then((cache) => {
-                return cache.match(event.request).then((cachedResponse) => {
-                    const networkFetch = fetch(event.request)
-                        .then((networkResponse) => {
-                            if (networkResponse && networkResponse.status === 200) {
-                                cache.put(event.request, networkResponse.clone());
-                            }
-                            return networkResponse;
-                        })
-                        .catch(() => caches.match(OFFLINE_URL));
-
-                    // Return cached page instantly if available, otherwise wait for network
-                    return cachedResponse || networkFetch;
-                });
-            })
+            fetch(event.request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        const responseClone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => {
+                    return caches.match(event.request).then((cachedResponse) => {
+                        return cachedResponse || caches.match(OFFLINE_URL);
+                    });
+                })
         );
         return;
     }
