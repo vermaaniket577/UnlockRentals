@@ -601,9 +601,16 @@
                                                 if (strlen($waDigits) === 10) {
                                                     $waDigits = '91' . $waDigits;
                                                 }
+                                                $waPayload = [
+                                                    'name' => $user->name,
+                                                    'phone' => $user->formatted_phone ?: $user->phone,
+                                                    'waDigits' => $waDigits,
+                                                    'role' => $user->role,
+                                                ];
                                             @endphp
                                             <button type="button"
-                                                    onclick='openAdminWhatsappModal(@json(["name" => $user->name, "phone" => $user->formatted_phone ?: $user->phone, "waDigits" => $waDigits, "role" => $user->role]))'
+                                                    data-wa='@json($waPayload)'
+                                                    onclick="openAdminWhatsappModal(JSON.parse(this.dataset.wa))"
                                                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs transition-all border border-emerald-200 hover:border-emerald-600 shadow-2xs cursor-pointer"
                                                     title="Send WhatsApp Message to {{ $user->name }}">
                                                 <i class="ph-bold ph-whatsapp-logo text-xs"></i>
