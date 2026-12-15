@@ -55,21 +55,19 @@ self.addEventListener('fetch', (event) => {
             return;
         }
 
-        // Public browsing routes: Network-First so app & browser always receive fresh HTML/UI updates
+        // Public browsing routes: Network-First so users always see latest deployed UI,
+        // falling back to cache or offline page only when offline
         event.respondWith(
-            fetch(event.request)
-                .then((networkResponse) => {
-                    if (networkResponse && networkResponse.status === 200) {
-                        const responseClone = networkResponse.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-                    }
-                    return networkResponse;
-                })
-                .catch(() => {
-                    return caches.match(event.request).then((cachedResponse) => {
-                        return cachedResponse || caches.match(OFFLINE_URL);
-                    });
-                })
+            caches.open(CACHE_NAME).then((cache) => {
+                return fetch(event.request)
+                    .then((networkResponse) => {
+                        if (networkResponse && networkResponse.status === 200) {
+                            cache.put(event.request, networkResponse.clone());
+                        }
+                        return networkResponse;
+                    })
+                    .catch(() => cache.match(event.request).then((cached) => cached || caches.match(OFFLINE_URL)));
+            })
         );
         return;
     }

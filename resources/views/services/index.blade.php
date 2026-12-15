@@ -96,7 +96,7 @@
 
         {{-- Popular Category Cards Bar --}}
         <div class="mb-10">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <i class="ph-bold ph-sparkle text-blue-600"></i>
                     Popular Categories
