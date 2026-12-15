@@ -595,6 +595,22 @@
                                 {{-- Action Buttons --}}
                                 <td class="py-4 px-5 text-right whitespace-nowrap">
                                     <div class="flex items-center justify-end gap-1.5">
+                                        @if(!empty($user->phone))
+                                            @php
+                                                $waDigits = preg_replace('/[^0-9]/', '', $user->phone);
+                                                if (strlen($waDigits) === 10) {
+                                                    $waDigits = '91' . $waDigits;
+                                                }
+                                            @endphp
+                                            <button type="button"
+                                                    onclick='openAdminWhatsappModal(@json(["name" => $user->name, "phone" => $user->formatted_phone ?: $user->phone, "waDigits" => $waDigits, "role" => $user->role]))'
+                                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs transition-all border border-emerald-200 hover:border-emerald-600 shadow-2xs cursor-pointer"
+                                                    title="Send WhatsApp Message to {{ $user->name }}">
+                                                <i class="ph-bold ph-whatsapp-logo text-xs"></i>
+                                                <span>WhatsApp</span>
+                                            </button>
+                                        @endif
+
                                         {{-- Complete Search Information Modal Button --}}
                                         <button type="button"
                                                 onclick='openMemberSearchModal(@json($seekerData))'
@@ -1178,4 +1194,109 @@ document.addEventListener('DOMContentLoaded', () => {
 
     </div>
 </div>
+
+{{-- ===================================================================== --}}
+{{-- SEND WHATSAPP MESSAGE MODAL                                           --}}
+{{-- ===================================================================== --}}
+<div id="adminWhatsappModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div class="p-5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between" style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: #ffffff;">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-white">
+                    <i class="ph-bold ph-whatsapp-logo text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-black tracking-tight text-white">Send WhatsApp Message</h3>
+                    <p class="text-xs text-emerald-100" id="awa-recipient-info">Recipient</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeAdminWhatsappModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+                <i class="ph-bold ph-x text-sm"></i>
+            </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+            <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Quick Templates</p>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setAdminWaTemplate('assist')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-bold border border-slate-200 transition-colors cursor-pointer">
+                        + Greeting &amp; Assist
+                    </button>
+                    <button type="button" onclick="setAdminWaTemplate('matches')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-bold border border-slate-200 transition-colors cursor-pointer">
+                        + Verified Matches
+                    </button>
+                    <button type="button" onclick="setAdminWaTemplate('owner')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-bold border border-slate-200 transition-colors cursor-pointer">
+                        + Complete Property Ad
+                    </button>
+                    <button type="button" onclick="setAdminWaTemplate('plan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-bold border border-slate-200 transition-colors cursor-pointer">
+                        + Direct Contact Pass
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label for="awa-message-input" class="block text-xs font-bold text-slate-700 mb-1.5">Message</label>
+                <textarea id="awa-message-input" rows="4" class="w-full rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all" placeholder="Type your WhatsApp message..."></textarea>
+            </div>
+        </div>
+
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+            <button type="button" onclick="closeAdminWhatsappModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+                Cancel
+            </button>
+            <button type="button" onclick="sendAdminWhatsappMessage()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff;">
+                <i class="ph-bold ph-whatsapp-logo text-sm"></i>
+                <span>Open in WhatsApp</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentAdminWaTarget = { name: '', phone: '', waDigits: '', role: 'tenant' };
+
+    function openAdminWhatsappModal(data) {
+        currentAdminWaTarget = data || { name: 'User', phone: '', waDigits: '', role: 'tenant' };
+        const infoEl = document.getElementById('awa-recipient-info');
+        if (infoEl) {
+            infoEl.textContent = `${currentAdminWaTarget.name} • ${currentAdminWaTarget.phone}`;
+        }
+        setAdminWaTemplate(currentAdminWaTarget.role === 'owner' ? 'owner' : 'assist');
+        const modal = document.getElementById('adminWhatsappModal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function closeAdminWhatsappModal() {
+        const modal = document.getElementById('adminWhatsappModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    function setAdminWaTemplate(type) {
+        const name = currentAdminWaTarget.name || 'there';
+        const input = document.getElementById('awa-message-input');
+        if (!input) return;
+
+        const templates = {
+            assist: `Hi ${name}, greetings from UnlockRentals! How can we assist you with your property search today?`,
+            matches: `Hi ${name}, we have new zero-brokerage verified properties matching your requirements on UnlockRentals. Let us know your preferred locality & budget so we can share direct owner details!`,
+            owner: `Hi ${name}, greetings from UnlockRentals! We can help you get verified tenants/buyers faster with zero brokerage. Let us know if you need any help updating your property listing.`,
+            plan: `Hi ${name}, unlock direct owner contact numbers with 100% zero brokerage using our Direct Contact Passes on UnlockRentals: https://www.unlockrentals.com/plans`
+        };
+        input.value = templates[type] || templates.assist;
+    }
+
+    function sendAdminWhatsappMessage() {
+        if (!currentAdminWaTarget.waDigits) return;
+        const msg = (document.getElementById('awa-message-input')?.value || '').trim();
+        const url = `https://wa.me/${currentAdminWaTarget.waDigits}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+        window.open(url, '_blank', 'noopener,noreferrer');
+        closeAdminWhatsappModal();
+    }
+</script>
 @endsection
